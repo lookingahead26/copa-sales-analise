@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copa Sales 2026 — Análise Comparativa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E31837;--dark:#1A1A1A;--darker:#111;--gray:#6B6B6B;--border:rgba(255,255,255,0.08);--gold:#C8972A;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--darker);color:#fff;min-height:100vh;overflow-x:hidden;}
+.cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:60px 40px;background:var(--dark);overflow:hidden;}
+.cover::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(227,24,55,0.18) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(227,24,55,0.08) 0%,transparent 50%);}
+.cover-label{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:20px;position:relative;}
+.cover-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,10vw,120px);line-height:.95;color:#fff;position:relative;margin-bottom:8px;}
+.cover-title span{color:var(--red);}
+.cover-sub{font-size:15px;color:rgba(255,255,255,.5);font-weight:300;letter-spacing:.04em;position:relative;margin-bottom:48px;}
+.cover-divider{width:48px;height:2px;background:var(--red);margin:0 auto 48px;position:relative;}
+.cover-desc{max-width:520px;font-size:15px;line-height:1.75;color:rgba(255,255,255,.6);position:relative;}
+.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.25);}
+.scroll-arrow{width:20px;height:20px;border-right:1.5px solid rgba(255,255,255,.2);border-bottom:1.5px solid rgba(255,255,255,.2);transform:rotate(45deg);animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(4px)}}
+.section{padding:80px 40px;max-width:1080px;margin:0 auto;}
+.section-label{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,56px);line-height:1;color:#fff;margin-bottom:40px;}
+.section-title span{color:var(--red);}
+.full-divider{width:100%;height:1px;background:var(--border);}
+
+/* formato box */
+.formato-box{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:40px;}
+.formato-title{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:12px;}
+.formato-body{font-size:13px;color:rgba(255,255,255,.7);line-height:1.7;}
+.formato-steps{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;}
+.fstep{flex:1;min-width:160px;background:rgba(227,24,55,.08);border:1px solid rgba(227,24,55,.2);border-radius:8px;padding:12px 14px;}
+.fstep-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:5px;}
+.fstep-text{font-size:12px;color:rgba(255,255,255,.6);line-height:1.5;}
+
+/* prizes */
+.prizes-box{display:flex;gap:2px;margin-bottom:16px;border-radius:10px;overflow:hidden;}
+.prize-item{flex:1;padding:20px;text-align:center;}
+.prize-num{font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:1;}
+.prize-label{font-size:12px;margin-top:6px;line-height:1.5;}
+
+/* comparison */
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);border-radius:16px;overflow:hidden;}
+.comp-col{background:var(--dark);padding:36px 32px;}
+.comp-col.h-col{background:#161821;}
+.comp-header{display:flex;align-items:center;gap:14px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.comp-badge{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-family:'DM Sans',sans-serif;font-weight:600;}
+.comp-badge.r{background:var(--red);color:#fff;}
+.comp-badge.h{background:#2a3550;color:#7eaaef;}
+.comp-name{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;line-height:1;}
+.comp-meta{font-size:12px;color:var(--gray);margin-top:3px;}
+.pros-cons-block{margin-bottom:28px;}
+.block-title{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;}
+.block-title.pro{color:#4CAF50;}.block-title.con{color:#ff6b6b;}
+.block-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.block-dot.pro{background:#4CAF50;}.block-dot.con{background:#ff6b6b;}
+.item-list{display:flex;flex-direction:column;gap:10px;}
+.item{display:flex;gap:10px;font-size:13px;line-height:1.55;color:rgba(255,255,255,.75);}
+.item-icon{flex-shrink:0;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;margin-top:2px;}
+.item-icon.pro{background:rgba(76,175,80,.15);color:#4CAF50;}
+.item-icon.con{background:rgba(255,107,107,.15);color:#ff6b6b;}
+.verdict{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:16px 18px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.6);margin-top:20px;}
+.verdict strong{color:rgba(255,255,255,.9);}
+
+/* table */
+.summary-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;}
+.summary-table th{text-align:left;padding:12px 16px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);border-bottom:1px solid var(--border);}
+.summary-table td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(255,255,255,.75);vertical-align:top;}
+.summary-table tr:last-child td{border-bottom:none;}
+.summary-table td:first-child{color:rgba(255,255,255,.4);font-size:12px;}
+.tag-r{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:500;background:rgba(227,24,55,.15);color:#ff7f8f;}
+.tag-h{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:500;background:rgba(46,109,180,.15);color:#7eaaef;}
+.tag-b{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:500;background:rgba(76,175,80,.12);color:#81c784;}
+
+/* album */
+.album-section{padding:0 40px 80px;max-width:1080px;margin:0 auto;}
+.album-header{display:flex;align-items:flex-end;gap:20px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.album-badge-big{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.08em;padding:6px 16px;border-radius:6px;flex-shrink:0;}
+.album-badge-big.r{background:var(--red);color:#fff;}
+.album-badge-big.h{background:#2a3550;color:#7eaaef;}
+.album-title-big{font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:1;color:#fff;}
+.album-meta-big{font-size:13px;color:var(--gray);margin-left:auto;text-align:right;flex-shrink:0;}
+.flip-nav{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.flip-btn{padding:8px 20px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:rgba(255,255,255,.8);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;display:flex;align-items:center;gap:7px;transition:background .2s;}
+.flip-btn:disabled{opacity:.2;cursor:default;}
+.flip-btn:not(:disabled):hover{background:rgba(255,255,255,.08);}
+.flip-info{flex:1;text-align:center;}
+.flip-name{font-size:14px;font-weight:500;color:#fff;}
+.flip-count{font-size:11px;color:var(--gray);margin-top:2px;}
+.flip-dots{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:12px;}
+.flip-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.15);cursor:pointer;transition:all .2s;}
+.flip-dot.on{background:var(--red);width:10px;height:10px;}
+.book{display:flex;height:520px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 32px 80px rgba(0,0,0,.6);}
+.book-page{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+.book-spine{width:10px;flex-shrink:0;background:linear-gradient(to right,rgba(0,0,0,.4),rgba(255,255,255,.04),rgba(0,0,0,.3));}
+.book-spread{display:none;flex:1;}
+.book-spread.active{display:flex;}
+.pg-cvb{background:#1A1A1A;display:flex;flex-direction:column;padding:28px 24px;}
+.pg-cvf{background:var(--red);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;padding:28px 24px;}
+.pg-inner{display:flex;flex-direction:column;padding:18px 16px;overflow:hidden;}
+.pg-inner.dark{background:#1E1E1E;}
+.pg-inner.richer{background:#1a1212;}
+.pg-inner.bluer{background:#12161e;}
+.pg-lbl{font-size:9px;color:rgba(255,255,255,.25);margin-bottom:8px;flex-shrink:0;}
+.fg{display:grid;gap:3px;}
+.g5{grid-template-columns:28px repeat(4,1fr);}
+.g42{grid-template-columns:24px repeat(4,1fr);}
+.fch{font-size:7px;font-weight:600;text-align:center;padding:5px 2px;border-radius:4px;color:#fff;background:var(--red);line-height:1.3;}
+.frl{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:4px;font-size:6px;font-weight:600;color:#fff;background:var(--red);line-height:1.3;padding:2px;}
+.frl-g{background:var(--gold);}
+.fs{border-radius:6px;display:flex;flex-direction:column;overflow:hidden;position:relative;}
+.fsph{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;}
+.fsnm{font-size:8px;text-align:center;padding:4px 2px;border-top-width:1px;border-top-style:solid;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fsn{position:absolute;top:2px;left:3px;font-size:7px;opacity:.3;z-index:1;}
+.se{border:1.5px dashed rgba(255,255,255,.12);}
+.se .fsph{background:rgba(255,255,255,.03);}
+.se .fsnm{color:rgba(255,255,255,.2);border-top-color:rgba(255,255,255,.06);background:rgba(255,255,255,.02);}
+.sr{border:1.5px solid rgba(100,160,255,.6);}
+.sr .fsph{background:rgba(100,160,255,.12);color:#7eaaef;flex-direction:column;gap:3px;}
+.sr .fsnm{color:#7eaaef;border-top-color:rgba(100,160,255,.3);background:rgba(100,160,255,.07);}
+.sg{border:2px solid rgba(200,151,42,.7);}
+.sg .fsph{background:rgba(200,151,42,.12);color:var(--gold);}
+.sg .fsnm{color:var(--gold);border-top-color:rgba(200,151,42,.4);background:rgba(200,151,42,.08);}
+.sl{border:2px solid var(--red);}
+.sl .fsph{background:rgba(227,24,55,.1);color:var(--red);flex-direction:column;gap:3px;}
+.sl .fsnm{color:var(--red);border-top-color:rgba(227,24,55,.3);background:rgba(227,24,55,.07);}
+.tbadge{display:flex;align-items:center;gap:10px;margin-bottom:10px;min-height:40px;}
+.ticon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--red);font-size:15px;color:#fff;}
+.tname{font-size:13px;font-weight:600;color:#fff;}
+.tsub{font-size:9px;color:rgba(255,255,255,.35);margin-top:2px;}
+.rrow{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.rcard{width:40px;height:56px;border-radius:5px;flex-shrink:0;display:flex;flex-direction:column;overflow:hidden;}
+.rcph{flex:1;display:flex;align-items:center;justify-content:center;}
+.rcnm{font-size:7px;text-align:center;padding:3px 1px;border-top-width:1px;border-top-style:solid;}
+.footer{padding:40px;text-align:center;border-top:1px solid var(--border);color:rgba(255,255,255,.2);font-size:12px;letter-spacing:.06em;}
+@media(max-width:700px){.comparison{grid-template-columns:1fr;}.cover-title{font-size:52px;}.book{height:380px;}.section{padding:60px 20px;}.album-section{padding:0 20px 60px;}.formato-steps{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-label">V4 Company · Endomarketing · Junho 2026</div>
+  <div class="cover-title">COPA<br><span>SALES</span></div>
+  <div class="cover-sub">2026 · Álbum de Figurinhas · Análise Comparativa</div>
+  <div class="cover-divider"></div>
+  <div class="cover-desc">Documento de análise para apoio à decisão sobre o formato de competição e estrutura do álbum da Copa Sales 2026 — Versão por Regionais vs Versão por Horizontes.</div>
+  <div class="scroll-hint"><div class="scroll-arrow"></div>role para baixo</div>
+</div>
+
+<div class="section">
+  <div class="section-label">Análise comparativa</div>
+  <div class="section-title">Regionais <span>vs</span> Horizontes</div>
+
+  <div class="formato-box">
+    <div class="formato-title">Formato de competição — igual nas duas versões</div>
+    <div class="formato-body">Ambas as versões seguem a mesma mecânica de competição. A diferença está apenas em <strong style="color:#fff;">quem compete contra quem</strong>.</div>
+    <div class="formato-steps">
+      <div class="fstep">
+        <div class="fstep-label">Toda segunda-feira</div>
+        <div class="fstep-text">O maior destaque de cada uma das 4 categorias no seu grupo recebe a figurinha da semana no álbum.</div>
+      </div>
+      <div class="fstep">
+        <div class="fstep-label">Final de junho</div>
+        <div class="fstep-text">Os 4 campeões finais de cada grupo são apurados pelo desempenho acumulado ao longo de todo o mês.</div>
+      </div>
+      <div class="fstep">
+        <div class="fstep-label">Cerimônia de encerramento</div>
+        <div class="fstep-text">As figurinhas lendárias dos campeões são reveladas ao vivo. As taças 3D são entregues.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:12px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);">Custo de premiação por formato</div>
+  <div class="prizes-box">
+    <div class="prize-item" style="background:rgba(76,175,80,.08);border:1px solid rgba(76,175,80,.2);">
+      <div class="prize-num" style="color:#81c784;">8</div>
+      <div class="prize-label" style="color:rgba(255,255,255,.5);">premiações<br><strong style="color:rgba(255,255,255,.8);">Versão regional</strong><br><span style="font-size:10px;color:#81c784;">menor investimento</span></div>
+    </div>
+    <div class="prize-item" style="background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.2);">
+      <div class="prize-num" style="color:#ff8f8f;">20</div>
+      <div class="prize-label" style="color:rgba(255,255,255,.5);">premiações<br><strong style="color:rgba(255,255,255,.8);">Versão horizontes</strong><br><span style="font-size:10px;color:#ff8f8f;">maior investimento</span></div>
+    </div>
+  </div>
+  <div style="font-size:12px;color:rgba(255,255,255,.35);margin-bottom:40px;font-style:italic;">Em ambos os formatos o reconhecimento é sempre individual — 1 pessoa por categoria por grupo vence. A diferença está no número total de premiados e no custo envolvido.</div>
+
+  <div class="comparison">
+    <div class="comp-col">
+      <div class="comp-header">
+        <div class="comp-badge r">REG</div>
+        <div><div class="comp-name">Versão por Regionais</div><div class="comp-meta">14 times · 33 páginas · 2 grupos · 8 premiações</div></div>
+      </div>
+      <div class="pros-cons-block">
+        <div class="block-title pro"><div class="block-dot pro"></div>Pontos positivos</div>
+        <div class="item-list">
+          <div class="item"><div class="item-icon pro">+</div><span>Menor custo de premiação — apenas 8 premiações no total, reduzindo o investimento necessário para a campanha.</span></div>
+          <div class="item"><div class="item-icon pro">+</div><span>Rivalidade geográfica natural — as regionais já se conhecem culturalmente, elevando o engajamento sem esforço adicional.</span></div>
+          <div class="item"><div class="item-icon pro">+</div><span>Identidade visual forte — cada regional tem escudo e história próprios, tornando o álbum mais rico e diverso visualmente.</span></div>
+          <div class="item"><div class="item-icon pro">+</div><span>Menor carga operacional — apenas 2 grupos para acompanhar simultaneamente: regionais + inside e multirregionais.</span></div>
+          <div class="item"><div class="item-icon pro">+</div><span>Multirregionais têm grupo próprio e justo — ninguém fica sem contexto competitivo adequado.</span></div>
+        </div>
+      </div>
+      <div class="pros-cons-block">
+        <div class="block-title con"><div class="block-dot con"></div>Pontos de atenção</div>
+        <div class="item-list">
+          <div class="item"><div class="item-icon con">−</div><span>Poucas pessoas reconhecidas — com 8 premiações para toda a rede, a chance de visibilidade individual é baixa para a maioria dos participantes.</span></div>
+          <div class="item"><div class="item-icon con">−</div><span>Desequilíbrio estrutural — unidades menores com menor investimento em geração de lead competem em desvantagem real contra grandes unidades, podendo desengajar quem mais precisa ser motivado.</span></div>
+          <div class="item"><div class="item-icon con">−</div><span>Narrativa coletiva vs. realidade individual — o formato sugere competição de times, mas o reconhecimento sempre recai sobre 1 pessoa por categoria, podendo gerar frustração nos demais membros.</span></div>
+          <div class="item"><div class="item-icon con">−</div><span>Maior custo de produção do álbum — 33 páginas exigem mais design e maior investimento na impressão física.</span></div>
+          <div class="item"><div class="item-icon con">−</div><span>Critério de classificação dos grupos precisa ser definido e comunicado com clareza para evitar questionamentos.</span></div>
+        </div>
+      </div>
+      <div class="verdict"><strong>Ideal quando:</strong> o objetivo é criar engajamento via rivalidade geográfica com menor custo de premiação. Requer atenção ao desequilíbrio entre unidades de tamanhos diferentes e à baixa cobertura de reconhecimento individual.</div>
+    </div>
+
+    <div class="comp-col h-col">
+      <div class="comp-header">
+        <div class="comp-badge h">H1–H5</div>
+        <div><div class="comp-name">Versão por Horizontes</div><div class="comp-meta">5 grupos · 16 páginas · 5 competições · 20 premiações</div></div>
+      </div>
+      <div class="pros-cons-block">
+        <div class="block-title pro"><div class="block-dot pro"></div>Pontos positivos</div>
+        <div class="item-list">
+          <div class="item"><div class="item-icon pro">+</div><span>Mais pessoas reconhecidas — 20 premiações distribuídas entre todos os horizontes, gerando visibilidade para um número muito maior de participantes.</span></div>
+          <div class="item"><div class="item-icon pro">+</div><span>Competição justa e meritocrática — cada vendedor compete com pares do mesmo nível de maturidade e capacidade de geração de lead. Quem se dedica, aparece — independente do tamanho da sua unidade.</span></div>
+          <div class="item"><div class="item-icon pro">+</div><span>Engajamento distribuído — ao separar por horizonte, evita que os vencedores sejam sempre os mesmos vendedores das grandes unidades, democratizando o reconhecimento na rede.</span></div>
+          <div class="item"><div class="item-icon pro">+</div><span>Sistema já conhecido por todos — horizontes são a lógica central da campanha 4x4 e do dia a dia da rede. Zero curva de aprendizado.</span></div>
+          <div class="item"><div class="item-icon pro">+</div><span>Alinhado com a campanha 4x4 mensal — facilita cruzar dados e validar pontuações no mesmo CRM sem adaptações adicionais.</span></div>
+          <div class="item"><div class="item-icon pro">+</div><span>H5, com as maiores unidades, concentra o maior número de vendedores — garantindo a competição mais acirrada no horizonte mais avançado.</span></div>
+          <div class="item"><div class="item-icon pro">+</div><span>Menor custo de produção do álbum — 16 páginas, mais enxuto para design e impressão física.</span></div>
+        </div>
+      </div>
+      <div class="pros-cons-block">
+        <div class="block-title con"><div class="block-dot con"></div>Pontos de atenção</div>
+        <div class="item-list">
+          <div class="item"><div class="item-icon con">−</div><span>Maior custo de premiação — 20 premiações representam 2,5× mais investimento em prêmios do que a versão regional.</span></div>
+          <div class="item"><div class="item-icon con">−</div><span>Maior carga operacional — são 5 competições simultâneas com scores, rankings e publicações paralelas para acompanhar a cada semana.</span></div>
+        </div>
+      </div>
+      <div class="verdict"><strong>Ideal quando:</strong> o objetivo é maximizar o número de pessoas reconhecidas e garantir equidade real na competição — sem vantagem estrutural para grandes unidades. Exige maior investimento em premiações e mais esforço operacional semanal.</div>
+    </div>
+  </div>
+</div>
+
+<div class="full-divider"></div>
+<div class="section">
+  <div class="section-label">Resumo executivo</div>
+  <div class="section-title">Quadro <span>comparativo</span></div>
+  <table class="summary-table">
+    <thead><tr><th>Critério</th><th>Versão regional</th><th>Versão horizontes</th></tr></thead>
+    <tbody>
+      <tr><td>Mecânica de competição</td><td colspan="2" style="color:rgba(255,255,255,.5);font-style:italic;">Igual — destaques semanais por categoria + 4 campeões finais por grupo apurados pelo mês inteiro</td></tr>
+      <tr><td>Nº de grupos</td><td>2 (regionais+inside / multirregionais)</td><td>5 (H1 a H5, simultâneos)</td></tr>
+      <tr><td>Total de premiações</td><td><span class="tag-b">8</span> — menor custo</td><td><span class="tag-r">20</span> — maior investimento</td></tr>
+      <tr><td>Pessoas reconhecidas</td><td>Poucas — apenas 8 em toda a rede</td><td><span class="tag-b">Muitas</span> — 20 distribuídas por nível</td></tr>
+      <tr><td>Equidade da competição</td><td>Desequilíbrio — unidades grandes têm vantagem estrutural de lead</td><td><span class="tag-b">Equilibrada</span> — mesmo nível competindo entre si</td></tr>
+      <tr><td>Carga operacional</td><td><span class="tag-b">Baixa</span> — 2 grupos para acompanhar</td><td><span class="tag-r">Alta</span> — 5 rankings simultâneos toda semana</td></tr>
+      <tr><td>Engajamento esperado</td><td>Alto em grandes unidades · risco de desengajamento nas menores</td><td><span class="tag-b">Uniforme e democrático</span> — qualquer unidade pode ter seu destaque</td></tr>
+      <tr><td>Dinâmica de confronto</td><td><span class="tag-r">Alto</span> — rivalidade cultural geográfica já existente</td><td><span class="tag-b">Alta</span> — mais confrontos por grupo, todos disputando posição com pares do mesmo nível de forma justa</td></tr>
+      <tr><td>Alinhamento com 4x4</td><td>Paralelo — lógica diferente da 4x4 mensal</td><td><span class="tag-b">Total</span> — mesma lógica de horizontes já em uso</td></tr>
+      <tr><td>Custo do álbum físico</td><td>Maior — 33 páginas</td><td><span class="tag-b">Menor</span> — 16 páginas</td></tr>
+      <tr><td>Identidade visual</td><td><span class="tag-r">Forte</span> — escudos e nomes de regionais</td><td>Funcional — badges H1–H5</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="full-divider"></div>
+<div class="album-section" style="padding-top:80px;">
+  <div class="album-header">
+    <div class="album-badge-big r">Regional</div>
+    <div class="album-title-big">Esboço do álbum</div>
+    <div class="album-meta-big">33 páginas · 14 times · 8 premiações<br>4 semanas · 4 categorias</div>
+  </div>
+  <div class="flip-nav">
+    <button class="flip-btn" id="rp" onclick="rgo(-1)" disabled>&#8592; Anterior</button>
+    <div class="flip-info"><div class="flip-name" id="rn">Capa do álbum</div><div class="flip-count" id="rc">1 de 5</div></div>
+    <button class="flip-btn" id="rn2" onclick="rgo(1)">Próxima &#8594;</button>
+  </div>
+  <div class="book">
+    <div class="book-spread active" id="rsp0">
+      <div class="book-page pg-cvb"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:8px;"><div style="width:56px;height:8px;border-radius:4px;background:rgba(255,255,255,.08);"></div><div style="width:40px;height:8px;border-radius:4px;background:rgba(255,255,255,.05);"></div><div style="width:48px;height:8px;border-radius:4px;background:rgba(255,255,255,.03);"></div></div><div style="font-size:11px;color:rgba(255,255,255,.2);text-align:center;padding-bottom:8px;">V4 Company · 2026</div></div>
+      <div class="book-spine"></div>
+      <div class="book-page pg-cvf"><div style="font-size:72px;color:rgba(255,255,255,.15);text-align:center;">🏆</div><div style="font-family:'Bebas Neue',sans-serif;font-size:42px;color:#fff;letter-spacing:.1em;line-height:1.05;margin-top:8px;">COPA<br>SALES</div><div style="font-size:28px;color:rgba(255,255,255,.6);">2026</div><div style="width:40px;height:1.5px;background:rgba(255,255,255,.25);margin:12px auto;"></div><div style="font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.1em;">ÁLBUM OFICIAL · V4 COMPANY</div></div>
+    </div>
+    <div class="book-spread" id="rsp1">
+      <div class="book-page pg-inner dark">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--red);letter-spacing:.04em;">Como funciona</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.55);line-height:1.75;flex:1;">As regionais e o Inside Matriz competem no mesmo grupo. As multirregionais têm seu próprio grupo separado.<br><br>Toda segunda-feira o maior destaque de cada categoria no seu grupo recebe sua figurinha revelada no álbum.<br><br>Ao final de junho, os 4 campeões por grupo são apurados pelo desempenho acumulado no mês inteiro e revelados na cerimônia.</div>
+        <div style="border-top:1px solid rgba(255,255,255,.07);padding-top:12px;margin-top:12px;">
+          <div style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:9px;">4 categorias · 8 premiações</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.6);"><div style="width:7px;height:7px;border-radius:2px;background:var(--red);flex-shrink:0;"></div>SDR</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.6);"><div style="width:7px;height:7px;border-radius:2px;background:var(--red);flex-shrink:0;"></div>Closer</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.6);"><div style="width:7px;height:7px;border-radius:2px;background:var(--red);flex-shrink:0;"></div>Gerente de Aquisição</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.6);"><div style="width:7px;height:7px;border-radius:2px;background:var(--red);flex-shrink:0;"></div>Gerente de Expansão</div>
+          </div>
+        </div>
+      </div>
+      <div class="book-spine"></div>
+      <div class="book-page pg-inner dark">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--red);letter-spacing:.04em;">Raridades</div>
+        <div style="display:flex;flex-direction:column;gap:16px;flex:1;">
+          <div class="rrow"><div class="rcard se"><div class="rcph" style="font-size:16px;opacity:.15;">👤</div><div class="rcnm" style="color:rgba(255,255,255,.2);border-top-color:rgba(255,255,255,.06);background:rgba(255,255,255,.02);">vazia</div></div><div><div style="font-size:12px;font-weight:600;color:#fff;">Vazia</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;line-height:1.4;">Slot ainda não revelado — aguarda a semana</div></div></div>
+          <div class="rrow"><div class="rcard sr"><div class="rcph" style="background:rgba(100,160,255,.12);color:#7eaaef;font-size:16px;">👤</div><div class="rcnm" style="color:#7eaaef;border-top-color:rgba(100,160,255,.3);background:rgba(100,160,255,.07);">rara</div></div><div><div style="font-size:12px;font-weight:600;color:#7eaaef;">Rara</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;line-height:1.4;">Destaque semanal por categoria no grupo</div></div></div>
+          <div class="rrow"><div class="rcard sg"><div class="rcph" style="font-size:16px;">⭐</div><div class="rcnm" style="color:var(--gold);border-top-color:rgba(200,151,42,.4);background:rgba(200,151,42,.08);">ouro</div></div><div><div style="font-size:12px;font-weight:600;color:var(--gold);">Ouro</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;line-height:1.4;">MVP — melhor do grupo no mês inteiro</div></div></div>
+          <div class="rrow"><div class="rcard sl"><div class="rcph" style="font-size:16px;">🏆</div><div class="rcnm" style="color:var(--red);border-top-color:rgba(227,24,55,.3);background:rgba(227,24,55,.07);">lendária</div></div><div><div style="font-size:12px;font-weight:600;color:var(--red);">Lendária</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;line-height:1.4;">Campeão final — revelada na cerimônia</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="book-spread" id="rsp2">
+      <div class="book-page pg-inner richer">
+        <div class="pg-lbl">Pág. 1 de 2 · 12 figurinhas · semanas 1, 2 e 3</div>
+        <div class="tbadge"><div class="ticon">🛡</div><div><div class="tname">Regional Sul</div><div class="tsub">8 unidades · Copa Sales 2026</div></div></div>
+        <div class="fg g5" style="margin-bottom:4px;"><div></div><div class="fch">SDR</div><div class="fch">CLOSER</div><div class="fch">Ger. Aquis.</div><div class="fch">Ger. Expans.</div></div>
+        <div class="fg g5" style="margin-bottom:3px;"><div class="frl">SEM 1</div><div class="fs se" style="height:107px;"><div class="fsn">1</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">2</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">3</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">4</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div></div>
+        <div class="fg g5" style="margin-bottom:3px;"><div class="frl">SEM 2</div><div class="fs se" style="height:107px;"><div class="fsn">5</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">6</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">7</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">8</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div></div>
+        <div class="fg g5"><div class="frl">SEM 3</div><div class="fs se" style="height:107px;"><div class="fsn">9</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">10</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">11</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">12</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div></div>
+      </div>
+      <div class="book-spine"></div>
+      <div class="book-page pg-inner richer">
+        <div class="pg-lbl">Pág. 2 de 2 · 8 figurinhas · semana 4 + campeões</div>
+        <div style="height:40px;margin-bottom:10px;display:flex;align-items:flex-end;"><span style="font-size:9px;color:rgba(255,255,255,.2);font-style:italic;">↳ continuação · Regional Sul</span></div>
+        <div class="fg g5" style="margin-bottom:4px;"><div></div><div class="fch">SDR</div><div class="fch">CLOSER</div><div class="fch">Ger. Aquis.</div><div class="fch">Ger. Expans.</div></div>
+        <div class="fg g5" style="margin-bottom:3px;"><div class="frl">SEM 4</div><div class="fs se" style="height:107px;"><div class="fsn">13</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">14</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">15</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">16</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div></div>
+        <div class="fg g5"><div class="frl frl-g" style="font-size:6px;line-height:1.3;">CAMPEÃO MÊS</div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div></div>
+      </div>
+    </div>
+    <div class="book-spread" id="rsp3">
+      <div class="book-page pg-inner richer">
+        <div class="pg-lbl">🔒 Campeões · Regionais + Inside Matriz · 4 lendárias</div>
+        <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:12px;padding:8px 0;">
+          <div class="fs sl"><div class="fsph" style="font-size:28px;">🏆<div style="font-size:11px;font-weight:600;color:var(--red);">SDR</div></div><div class="fsnm">Campeão do mês</div></div>
+          <div class="fs sl"><div class="fsph" style="font-size:28px;">🏆<div style="font-size:11px;font-weight:600;color:var(--red);">Closer</div></div><div class="fsnm">Campeão do mês</div></div>
+          <div class="fs sl"><div class="fsph" style="font-size:28px;">🏆<div style="font-size:10px;font-weight:600;color:var(--red);">Ger. Aquis.</div></div><div class="fsnm">Campeão do mês</div></div>
+          <div class="fs sl"><div class="fsph" style="font-size:28px;">🏆<div style="font-size:10px;font-weight:600;color:var(--red);">Ger. Expans.</div></div><div class="fsnm">Campeão do mês</div></div>
+        </div>
+      </div>
+      <div class="book-spine"></div>
+      <div class="book-page pg-inner richer">
+        <div class="pg-lbl">🔒 Campeões · Multirregionais · 4 lendárias</div>
+        <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:12px;padding:8px 0;">
+          <div class="fs sl"><div class="fsph" style="font-size:28px;">🏆<div style="font-size:11px;font-weight:600;color:var(--red);">SDR</div></div><div class="fsnm">Campeão do mês</div></div>
+          <div class="fs sl"><div class="fsph" style="font-size:28px;">🏆<div style="font-size:11px;font-weight:600;color:var(--red);">Closer</div></div><div class="fsnm">Campeão do mês</div></div>
+          <div class="fs sl"><div class="fsph" style="font-size:28px;">🏆<div style="font-size:10px;font-weight:600;color:var(--red);">Ger. Aquis.</div></div><div class="fsnm">Campeão do mês</div></div>
+          <div class="fs sl"><div class="fsph" style="font-size:28px;">🏆<div style="font-size:10px;font-weight:600;color:var(--red);">Ger. Expans.</div></div><div class="fsnm">Campeão do mês</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="book-spread" id="rsp4">
+      <div class="book-page pg-inner richer">
+        <div class="pg-lbl">Exemplo visual — semanas 1 e 2 reveladas · 3 e 4 a revelar</div>
+        <div class="tbadge"><div class="ticon">🛡</div><div><div class="tname">Regional Sul</div><div class="tsub">Destaques das semanas 1 e 2 revelados</div></div></div>
+        <div class="fg g5" style="margin-bottom:4px;"><div></div><div class="fch">SDR</div><div class="fch">CLOSER</div><div class="fch">Ger. Aquis.</div><div class="fch">Ger. Expans.</div></div>
+        <div class="fg g5" style="margin-bottom:3px;"><div class="frl">SEM 1</div><div class="fs sr" style="height:107px;"><div class="fsn">1</div><div class="fsph" style="font-size:18px;">👤<div style="font-size:9px;font-weight:600;">J. Silva</div></div><div class="fsnm">★ rara</div></div><div class="fs sr" style="height:107px;"><div class="fsn">2</div><div class="fsph" style="font-size:18px;">👤<div style="font-size:9px;font-weight:600;">A. Costa</div></div><div class="fsnm">★ rara</div></div><div class="fs se" style="height:107px;"><div class="fsn">3</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">4</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div></div>
+        <div class="fg g5" style="margin-bottom:3px;"><div class="frl">SEM 2</div><div class="fs sr" style="height:107px;"><div class="fsn">5</div><div class="fsph" style="font-size:18px;">👤<div style="font-size:9px;font-weight:600;">P. Lima</div></div><div class="fsnm">★ rara</div></div><div class="fs se" style="height:107px;"><div class="fsn">6</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs sr" style="height:107px;"><div class="fsn">7</div><div class="fsph" style="font-size:18px;">👤<div style="font-size:9px;font-weight:600;">R. Nunes</div></div><div class="fsnm">★ rara</div></div><div class="fs se" style="height:107px;"><div class="fsn">8</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div></div>
+        <div class="fg g5"><div class="frl">SEM 3</div><div class="fs se" style="height:107px;"><div class="fsn">9</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">10</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">11</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">12</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div></div>
+      </div>
+      <div class="book-spine"></div>
+      <div class="book-page pg-inner richer">
+        <div class="pg-lbl">Pág. 2 ainda não iniciada no exemplo</div>
+        <div style="height:40px;margin-bottom:10px;display:flex;align-items:flex-end;"><span style="font-size:9px;color:rgba(255,255,255,.2);font-style:italic;">↳ continuação · Regional Sul</span></div>
+        <div class="fg g5" style="margin-bottom:4px;"><div></div><div class="fch">SDR</div><div class="fch">CLOSER</div><div class="fch">Ger. Aquis.</div><div class="fch">Ger. Expans.</div></div>
+        <div class="fg g5" style="margin-bottom:3px;"><div class="frl">SEM 4</div><div class="fs se" style="height:107px;"><div class="fsn">13</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">14</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">15</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">16</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div></div>
+        <div class="fg g5"><div class="frl frl-g" style="font-size:6px;line-height:1.3;">CAMPEÃO MÊS</div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="flip-dots" id="rdots"><div class="flip-dot on" onclick="rgo2(0)"></div><div class="flip-dot" onclick="rgo2(1)"></div><div class="flip-dot" onclick="rgo2(2)"></div><div class="flip-dot" onclick="rgo2(3)"></div><div class="flip-dot" onclick="rgo2(4)"></div></div>
+</div>
+
+<div class="full-divider"></div>
+<div class="album-section" style="padding-top:80px;">
+  <div class="album-header">
+    <div class="album-badge-big h">Horizontes</div>
+    <div class="album-title-big">Esboço do álbum</div>
+    <div class="album-meta-big">16 páginas · 5 grupos · 20 premiações<br>4 semanas · 4 categorias</div>
+  </div>
+  <div class="flip-nav">
+    <button class="flip-btn" id="hp" onclick="hgo(-1)" disabled>&#8592; Anterior</button>
+    <div class="flip-info"><div class="flip-name" id="hn">Capa do álbum</div><div class="flip-count" id="hc">1 de 5</div></div>
+    <button class="flip-btn" id="hn2" onclick="hgo(1)">Próxima &#8594;</button>
+  </div>
+  <div class="book">
+    <div class="book-spread active" id="hsp0">
+      <div class="book-page pg-cvb"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:8px;"><div style="width:56px;height:8px;border-radius:4px;background:rgba(255,255,255,.08);"></div><div style="width:40px;height:8px;border-radius:4px;background:rgba(255,255,255,.05);"></div><div style="width:48px;height:8px;border-radius:4px;background:rgba(255,255,255,.03);"></div></div><div style="font-size:11px;color:rgba(255,255,255,.2);text-align:center;padding-bottom:8px;">V4 Company · 2026</div></div>
+      <div class="book-spine"></div>
+      <div class="book-page pg-cvf"><div style="font-size:72px;color:rgba(255,255,255,.15);text-align:center;">🏆</div><div style="font-family:'Bebas Neue',sans-serif;font-size:42px;color:#fff;letter-spacing:.1em;line-height:1.05;margin-top:8px;">COPA<br>SALES</div><div style="font-size:28px;color:rgba(255,255,255,.6);">2026</div><div style="width:40px;height:1.5px;background:rgba(255,255,255,.25);margin:12px auto;"></div><div style="font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.1em;">ÁLBUM OFICIAL · V4 COMPANY</div></div>
+    </div>
+    <div class="book-spread" id="hsp1">
+      <div class="book-page pg-inner bluer">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--red);letter-spacing:.04em;">Como funciona</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.55);line-height:1.75;flex:1;">5 horizontes competem simultaneamente, cada um com seu próprio ranking. Cada vendedor compete com pares do mesmo nível de maturidade.<br><br>Toda segunda-feira o maior destaque de cada categoria no seu horizonte recebe sua figurinha revelada no álbum.<br><br>Ao final de junho, os 4 campeões por horizonte são apurados pelo acumulado do mês inteiro e revelados na cerimônia.</div>
+        <div style="border-top:1px solid rgba(255,255,255,.07);padding-top:12px;margin-top:12px;">
+          <div style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:9px;">5 horizontes · 20 premiações</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.6);"><div style="width:7px;height:7px;border-radius:2px;background:#2a3550;border:1px solid #7eaaef;flex-shrink:0;"></div>H1 — Iniciante</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.6);"><div style="width:7px;height:7px;border-radius:2px;background:#2a3550;border:1px solid #7eaaef;flex-shrink:0;"></div>H2 — Crescimento</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.6);"><div style="width:7px;height:7px;border-radius:2px;background:#2a3550;border:1px solid #7eaaef;flex-shrink:0;"></div>H3 — Consolidado</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.6);"><div style="width:7px;height:7px;border-radius:2px;background:#2a3550;border:1px solid #7eaaef;flex-shrink:0;"></div>H4 — Avançado</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.6);"><div style="width:7px;height:7px;border-radius:2px;background:#2a3550;border:1px solid #7eaaef;flex-shrink:0;"></div>H5 — Elite</div>
+          </div>
+        </div>
+      </div>
+      <div class="book-spine"></div>
+      <div class="book-page pg-inner bluer">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--red);letter-spacing:.04em;">Raridades</div>
+        <div style="display:flex;flex-direction:column;gap:16px;flex:1;">
+          <div class="rrow"><div class="rcard se"><div class="rcph" style="font-size:16px;opacity:.15;">👤</div><div class="rcnm" style="color:rgba(255,255,255,.2);border-top-color:rgba(255,255,255,.06);background:rgba(255,255,255,.02);">vazia</div></div><div><div style="font-size:12px;font-weight:600;color:#fff;">Vazia</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;line-height:1.4;">Slot ainda não revelado — aguarda a semana</div></div></div>
+          <div class="rrow"><div class="rcard sr"><div class="rcph" style="background:rgba(100,160,255,.12);color:#7eaaef;font-size:16px;">👤</div><div class="rcnm" style="color:#7eaaef;border-top-color:rgba(100,160,255,.3);background:rgba(100,160,255,.07);">rara</div></div><div><div style="font-size:12px;font-weight:600;color:#7eaaef;">Rara</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;line-height:1.4;">Destaque semanal no horizonte</div></div></div>
+          <div class="rrow"><div class="rcard sg"><div class="rcph" style="font-size:16px;">⭐</div><div class="rcnm" style="color:var(--gold);border-top-color:rgba(200,151,42,.4);background:rgba(200,151,42,.08);">ouro</div></div><div><div style="font-size:12px;font-weight:600;color:var(--gold);">Ouro</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;line-height:1.4;">Campeão do horizonte — melhor do mês</div></div></div>
+          <div class="rrow"><div class="rcard sl"><div class="rcph" style="font-size:16px;">🏆</div><div class="rcnm" style="color:var(--red);border-top-color:rgba(227,24,55,.3);background:rgba(227,24,55,.07);">lendária</div></div><div><div style="font-size:12px;font-weight:600;color:var(--red);">Lendária</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;line-height:1.4;">Campeão geral — revelada na cerimônia</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="book-spread" id="hsp2">
+      <div class="book-page pg-inner bluer">
+        <div class="pg-lbl">Pág. 1 de 2 · 12 figurinhas · semanas 1, 2 e 3</div>
+        <div class="tbadge"><div class="ticon" style="background:#2a3550;color:#7eaaef;font-family:'Bebas Neue',sans-serif;font-size:15px;">H1</div><div><div class="tname">Horizonte H1</div><div class="tsub">Iniciante · &lt; R$60k · Copa Sales 2026</div></div></div>
+        <div class="fg g5" style="margin-bottom:4px;"><div></div><div class="fch">SDR</div><div class="fch">CLOSER</div><div class="fch">Ger. Aquis.</div><div class="fch">Ger. Expans.</div></div>
+        <div class="fg g5" style="margin-bottom:3px;"><div class="frl">SEM 1</div><div class="fs se" style="height:107px;"><div class="fsn">1</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">2</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">3</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">4</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div></div>
+        <div class="fg g5" style="margin-bottom:3px;"><div class="frl">SEM 2</div><div class="fs se" style="height:107px;"><div class="fsn">5</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">6</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">7</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">8</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div></div>
+        <div class="fg g5"><div class="frl">SEM 3</div><div class="fs se" style="height:107px;"><div class="fsn">9</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">10</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">11</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">12</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div></div>
+      </div>
+      <div class="book-spine"></div>
+      <div class="book-page pg-inner bluer">
+        <div class="pg-lbl">Pág. 2 de 2 · 8 figurinhas · semana 4 + campeões</div>
+        <div style="height:40px;margin-bottom:10px;display:flex;align-items:flex-end;"><span style="font-size:9px;color:rgba(255,255,255,.2);font-style:italic;">↳ continuação · Horizonte H1</span></div>
+        <div class="fg g5" style="margin-bottom:4px;"><div></div><div class="fch">SDR</div><div class="fch">CLOSER</div><div class="fch">Ger. Aquis.</div><div class="fch">Ger. Expans.</div></div>
+        <div class="fg g5" style="margin-bottom:3px;"><div class="frl">SEM 4</div><div class="fs se" style="height:107px;"><div class="fsn">13</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">14</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">15</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">16</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div></div>
+        <div class="fg g5"><div class="frl frl-g" style="font-size:6px;line-height:1.3;">CAMPEÃO MÊS</div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div></div>
+      </div>
+    </div>
+    <div class="book-spread" id="hsp3">
+      <div class="book-page pg-inner bluer">
+        <div class="pg-lbl">🔒 Pág. 1 de 2 · Campeões H1, H2 e H3 · 12 lendárias</div>
+        <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-height:0;">
+          <div class="fg g42" style="flex:1;min-height:0;align-items:stretch;"><div style="font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;border-radius:4px;color:#7eaaef;border:1px solid rgba(100,160,255,.2);background:rgba(100,160,255,.05);">H1</div><div class="fs sl"><div class="fsph" style="font-size:14px;">🏆<div style="font-size:9px;font-weight:600;color:var(--red);">SDR</div></div><div class="fsnm">Campeão H1</div></div><div class="fs sl"><div class="fsph" style="font-size:14px;">🏆<div style="font-size:9px;font-weight:600;color:var(--red);">Closer</div></div><div class="fsnm">Campeão H1</div></div><div class="fs sl"><div class="fsph" style="font-size:14px;">🏆<div style="font-size:9px;font-weight:600;color:var(--red);">Aquis.</div></div><div class="fsnm">Campeão H1</div></div><div class="fs sl"><div class="fsph" style="font-size:14px;">🏆<div style="font-size:9px;font-weight:600;color:var(--red);">Expans.</div></div><div class="fsnm">Campeão H1</div></div></div>
+          <div class="fg g42" style="flex:1;min-height:0;align-items:stretch;"><div style="font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;border-radius:4px;color:#7eaaef;border:1px solid rgba(100,160,255,.2);background:rgba(100,160,255,.05);">H2</div><div class="fs sl"><div class="fsph" style="font-size:14px;">🏆<div style="font-size:9px;font-weight:600;color:var(--red);">SDR</div></div><div class="fsnm">Campeão H2</div></div><div class="fs sl"><div class="fsph" style="font-size:14px;">🏆<div style="font-size:9px;font-weight:600;color:var(--red);">Closer</div></div><div class="fsnm">Campeão H2</div></div><div class="fs sl"><div class="fsph" style="font-size:14px;">🏆<div style="font-size:9px;font-weight:600;color:var(--red);">Aquis.</div></div><div class="fsnm">Campeão H2</div></div><div class="fs sl"><div class="fsph" style="font-size:14px;">🏆<div style="font-size:9px;font-weight:600;color:var(--red);">Expans.</div></div><div class="fsnm">Campeão H2</div></div></div>
+          <div class="fg g42" style="flex:1;min-height:0;align-items:stretch;"><div style="font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;border-radius:4px;color:#7eaaef;border:1px solid rgba(100,160,255,.2);background:rgba(100,160,255,.05);">H3</div><div class="fs sl"><div class="fsph" style="font-size:14px;">🏆<div style="font-size:9px;font-weight:600;color:var(--red);">SDR</div></div><div class="fsnm">Campeão H3</div></div><div class="fs sl"><div class="fsph" style="font-size:14px;">🏆<div style="font-size:9px;font-weight:600;color:var(--red);">Closer</div></div><div class="fsnm">Campeão H3</div></div><div class="fs sl"><div class="fsph" style="font-size:14px;">🏆<div style="font-size:9px;font-weight:600;color:var(--red);">Aquis.</div></div><div class="fsnm">Campeão H3</div></div><div class="fs sl"><div class="fsph" style="font-size:14px;">🏆<div style="font-size:9px;font-weight:600;color:var(--red);">Expans.</div></div><div class="fsnm">Campeão H3</div></div></div>
+        </div>
+      </div>
+      <div class="book-spine"></div>
+      <div class="book-page pg-inner bluer">
+        <div class="pg-lbl">🔒 Pág. 2 de 2 · Campeões H4 e H5 · 8 lendárias</div>
+        <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-height:0;">
+          <div class="fg g42" style="flex:1;min-height:0;align-items:stretch;"><div style="font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;border-radius:4px;color:#7eaaef;border:1px solid rgba(100,160,255,.2);background:rgba(100,160,255,.05);">H4</div><div class="fs sl"><div class="fsph" style="font-size:18px;">🏆<div style="font-size:10px;font-weight:600;color:var(--red);">SDR</div></div><div class="fsnm">Campeão H4</div></div><div class="fs sl"><div class="fsph" style="font-size:18px;">🏆<div style="font-size:10px;font-weight:600;color:var(--red);">Closer</div></div><div class="fsnm">Campeão H4</div></div><div class="fs sl"><div class="fsph" style="font-size:18px;">🏆<div style="font-size:10px;font-weight:600;color:var(--red);">Aquis.</div></div><div class="fsnm">Campeão H4</div></div><div class="fs sl"><div class="fsph" style="font-size:18px;">🏆<div style="font-size:10px;font-weight:600;color:var(--red);">Expans.</div></div><div class="fsnm">Campeão H4</div></div></div>
+          <div class="fg g42" style="flex:1;min-height:0;align-items:stretch;"><div style="font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;border-radius:4px;color:#7eaaef;border:1px solid rgba(100,160,255,.2);background:rgba(100,160,255,.05);">H5</div><div class="fs sl"><div class="fsph" style="font-size:18px;">🏆<div style="font-size:10px;font-weight:600;color:var(--red);">SDR</div></div><div class="fsnm">Campeão H5</div></div><div class="fs sl"><div class="fsph" style="font-size:18px;">🏆<div style="font-size:10px;font-weight:600;color:var(--red);">Closer</div></div><div class="fsnm">Campeão H5</div></div><div class="fs sl"><div class="fsph" style="font-size:18px;">🏆<div style="font-size:10px;font-weight:600;color:var(--red);">Aquis.</div></div><div class="fsnm">Campeão H5</div></div><div class="fs sl"><div class="fsph" style="font-size:18px;">🏆<div style="font-size:10px;font-weight:600;color:var(--red);">Expans.</div></div><div class="fsnm">Campeão H5</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="book-spread" id="hsp4">
+      <div class="book-page pg-inner bluer">
+        <div class="pg-lbl">Exemplo visual — semanas 1 e 2 reveladas · 3 e 4 a revelar</div>
+        <div class="tbadge"><div class="ticon" style="background:#2a3550;color:#7eaaef;font-family:'Bebas Neue',sans-serif;font-size:15px;">H1</div><div><div class="tname">Horizonte H1</div><div class="tsub">Destaques das semanas 1 e 2 revelados</div></div></div>
+        <div class="fg g5" style="margin-bottom:4px;"><div></div><div class="fch">SDR</div><div class="fch">CLOSER</div><div class="fch">Ger. Aquis.</div><div class="fch">Ger. Expans.</div></div>
+        <div class="fg g5" style="margin-bottom:3px;"><div class="frl">SEM 1</div><div class="fs sr" style="height:107px;"><div class="fsn">1</div><div class="fsph" style="font-size:18px;">👤<div style="font-size:9px;font-weight:600;">C. Rocha</div></div><div class="fsnm">★ rara</div></div><div class="fs se" style="height:107px;"><div class="fsn">2</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">3</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs sr" style="height:107px;"><div class="fsn">4</div><div class="fsph" style="font-size:18px;">👤<div style="font-size:9px;font-weight:600;">T. Barros</div></div><div class="fsnm">★ rara</div></div></div>
+        <div class="fg g5" style="margin-bottom:3px;"><div class="frl">SEM 2</div><div class="fs sr" style="height:107px;"><div class="fsn">5</div><div class="fsph" style="font-size:18px;">👤<div style="font-size:9px;font-weight:600;">M. Pinto</div></div><div class="fsnm">★ rara</div></div><div class="fs sr" style="height:107px;"><div class="fsn">6</div><div class="fsph" style="font-size:18px;">👤<div style="font-size:9px;font-weight:600;">G. Sena</div></div><div class="fsnm">★ rara</div></div><div class="fs se" style="height:107px;"><div class="fsn">7</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">8</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div></div>
+        <div class="fg g5"><div class="frl">SEM 3</div><div class="fs se" style="height:107px;"><div class="fsn">9</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">10</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">11</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">12</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div></div>
+      </div>
+      <div class="book-spine"></div>
+      <div class="book-page pg-inner bluer">
+        <div class="pg-lbl">Pág. 2 ainda não iniciada no exemplo</div>
+        <div style="height:40px;margin-bottom:10px;display:flex;align-items:flex-end;"><span style="font-size:9px;color:rgba(255,255,255,.2);font-style:italic;">↳ continuação · Horizonte H1</span></div>
+        <div class="fg g5" style="margin-bottom:4px;"><div></div><div class="fch">SDR</div><div class="fch">CLOSER</div><div class="fch">Ger. Aquis.</div><div class="fch">Ger. Expans.</div></div>
+        <div class="fg g5" style="margin-bottom:3px;"><div class="frl">SEM 4</div><div class="fs se" style="height:107px;"><div class="fsn">13</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">14</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">15</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div><div class="fs se" style="height:107px;"><div class="fsn">16</div><div class="fsph" style="font-size:22px;opacity:.12;">👤</div><div class="fsnm">a revelar</div></div></div>
+        <div class="fg g5"><div class="frl frl-g" style="font-size:6px;line-height:1.3;">CAMPEÃO MÊS</div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div><div class="fs sg" style="height:107px;"><div class="fsph" style="font-size:22px;">⭐</div><div class="fsnm">Campeão</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="flip-dots" id="hdots"><div class="flip-dot on" onclick="hgo2(0)"></div><div class="flip-dot" onclick="hgo2(1)"></div><div class="flip-dot" onclick="hgo2(2)"></div><div class="flip-dot" onclick="hgo2(3)"></div><div class="flip-dot" onclick="hgo2(4)"></div></div>
+</div>
+
+<div class="footer">Copa Sales 2026 · V4 Company · Documento interno de análise comparativa</div>
+
+<script>
+var rsp=0,hsp=0;
+var rNM=['Capa do álbum','Introdução e raridades','Páginas do time (esboço)','Páginas de campeões (lacradas)','Exemplo com 2 semanas reveladas'];
+var hNM=['Capa do álbum','Introdução e raridades','Páginas do horizonte (esboço)','Páginas de campeões (lacradas)','Exemplo com 2 semanas reveladas'];
+function rrender(){for(var i=0;i<5;i++){var el=document.getElementById('rsp'+i);if(el)el.style.display=(i===rsp)?'flex':'none';var d=document.querySelectorAll('#rdots .flip-dot')[i];if(d)d.className='flip-dot'+(i===rsp?' on':'');}document.getElementById('rn').textContent=rNM[rsp];document.getElementById('rc').textContent=(rsp+1)+' de 5';document.getElementById('rp').disabled=(rsp===0);document.getElementById('rn2').disabled=(rsp===4);}
+function rgo(d){rsp=Math.max(0,Math.min(4,rsp+d));rrender();}function rgo2(i){rsp=i;rrender();}
+function hrender(){for(var i=0;i<5;i++){var el=document.getElementById('hsp'+i);if(el)el.style.display=(i===hsp)?'flex':'none';var d=document.querySelectorAll('#hdots .flip-dot')[i];if(d)d.className='flip-dot'+(i===hsp?' on':'');}document.getElementById('hn').textContent=hNM[hsp];document.getElementById('hc').textContent=(hsp+1)+' de 5';document.getElementById('hp').disabled=(hsp===0);document.getElementById('hn2').disabled=(hsp===4);}
+function hgo(d){hsp=Math.max(0,Math.min(4,hsp+d));hrender();}function hgo2(i){hsp=i;hrender();}
+rrender();hrender();
+</script>
+</body>
+</html>
